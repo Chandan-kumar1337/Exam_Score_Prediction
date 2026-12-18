@@ -47,7 +47,7 @@ def predict(data:StudentData):
     'Previous_GPA':data.Previous_GPA
          }])
 
-    prediction = model.predict(input_row)[0]
-    return PredictionResponse(predicted_Final_exam_score=round(float(prediction),2))
-
+    prediction = float(model.predict(input_row)[0])
+    prediction = max(0.0, min(100.0, prediction))   # keep score within 0-100
+    return PredictionResponse(predicted_Final_exam_score=round(prediction, 2))
 
