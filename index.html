@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PREDICTX AI — Exam Score Prediction</title>
+  <meta name="description" content="PREDICTX AI: predict your final exam score from your study habits." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300f0ff'/%3E%3Cstop offset='1' stop-color='%238b3dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='32,4 58,18 58,46 32,60 6,46 6,18' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EX%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#hero" aria-label="PREDICTX AI home">
+      <span class="brand-mark"><i data-lucide="hexagon"></i></span>
+      <span class="brand-text">PREDICT<b>X</b></span>
+      <span class="brand-tag">AI</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#lab">Profile</a>
+      <a href="#control">Control Center</a>
+      <a href="#analytics">Analytics</a>
+    </nav>
+    <div id="apiStatus" class="status checking" title="Backend connection status">
+      <span class="dot"></span><span id="apiStatusText">Checking API</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="hero-rings" viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#00f0ff" />
+              <stop offset="1" stop-color="#a24bff" />
+            </linearGradient>
+          </defs>
+          <circle class="ring r1" cx="200" cy="200" r="190" />
+          <circle class="ring r2" cx="200" cy="200" r="150" />
+          <circle class="ring r3" cx="200" cy="200" r="108" />
+          <circle class="ring-dot d1" cx="200" cy="10" r="5" />
+          <circle class="ring-dot d2" cx="350" cy="200" r="4" />
+        </svg>
+        <div class="hero-core">
+          <i data-lucide="brain-circuit"></i>
+        </div>
+        <div class="chip chip-a glass"><i data-lucide="sliders-horizontal"></i> 6 parameters</div>
+        <div class="chip chip-b glass"><i data-lucide="zap"></i> Live inference</div>
+        <div class="chip chip-c glass"><i data-lucide="cpu"></i> FastAPI model</div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> PREDICTX AI · ACADEMIC INTELLIGENCE</div>
+        <h1 class="glitch-title">THE FUTURE OF YOUR <span class="grad">ACADEMIC PERFORMANCE</span></h1>
+        <p class="subtitle">Your habits. Your data. Our AI. One prediction.</p>
+        <div class="hero-actions">
+          <a href="#control" class="btn btn-primary" id="startBtn">
+            <span>Start Prediction</span><i data-lucide="arrow-right"></i>
+          </a>
+          <a href="#analytics" class="btn btn-ghost">View Analytics</a>
+        </div>
+      </div>
+      <a href="#lab" class="scroll-cue" aria-label="Scroll down"><i data-lucide="chevrons-down"></i></a>
+    </section>
+
+    <!-- PROFILE + CONTROL CENTER -->
+    <section id="lab" class="section lab">
+      <div class="section-head reveal">
+        <span class="kicker">01 / LAB</span>
+        <h2>Configure your <span class="grad">student profile</span></h2>
+        <p>Adjust the parameters. The profile updates live as you tune each control.</p>
+      </div>
+
+      <div class="lab-grid">
+        <!-- Profile -->
+        <aside class="glass card profile reveal" aria-label="AI student profile">
+          <div class="profile-top">
+            <div class="avatar">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <linearGradient id="avGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#00f0ff" />
+                    <stop offset="1" stop-color="#a24bff" />
+                  </linearGradient>
+                </defs>
+                <circle class="av-ring" cx="60" cy="60" r="55" />
+                <circle cx="60" cy="60" r="48" fill="rgba(255,255,255,.04)" />
+                <circle cx="60" cy="46" r="17" fill="url(#avGrad)" opacity=".9" />
+                <path d="M26 98c4-18 18-28 34-28s30 10 34 28" fill="url(#avGrad)" opacity=".7" />
+              </svg>
+              <span class="avatar-status"></span>
+            </div>
+            <div>
+              <div class="profile-name">STUDENT · PROFILE</div>
+              <div class="profile-sub">Live parameter snapshot</div>
+              <div class="purpose-chip" id="profilePurpose"><i data-lucide="sparkles"></i><span>—</span></div>
+            </div>
+          </div>
+
+          <div class="profile-gpa">
+            <div>
+              <span class="label">Previous GPA</span>
+              <div class="gpa-value" id="gpaValue">7.5<small>/10</small></div>
+            </div>
+            <i data-lucide="graduation-cap"></i>
+          </div>
+
+          <div class="indicators" id="indicators"></div>
+        </aside>
+
+        <!-- Control Center -->
+        <section id="control" class="glass card control reveal" aria-label="Prediction control center">
+          <div class="control-head">
+            <div>
+              <span class="kicker">02 / CONTROL CENTER</span>
+              <h3>Prediction Control Center</h3>
+            </div>
+            <button type="button" class="btn-link" id="defaultsBtn"><i data-lucide="rotate-ccw"></i> Defaults</button>
+          </div>
+
+          <form id="predictForm" novalidate>
+            <div class="controls" id="controls"></div>
+
+            <div class="purpose">
+              <div class="control-label"><i data-lucide="sparkles"></i> AI Usage Purpose</div>
+              <div class="purpose-grid" id="purposeGroup" role="radiogroup" aria-label="AI usage purpose"></div>
+            </div>
+
+            <div id="formError" class="form-error" role="alert" hidden></div>
+
+            <button type="submit" class="btn btn-primary btn-xl" id="submitBtn">
+              <span class="btn-label"><i data-lucide="power"></i> INITIALIZE PREDICTION</span>
+              <span class="btn-loading"><span class="spinner"></span> PROCESSING</span>
+            </button>
+          </form>
+
+          <!-- Processing overlay -->
+          <div class="scan-overlay" id="scanOverlay" aria-live="polite" hidden>
+            <div class="scan-line"></div>
+            <div class="scan-center">
+              <div class="scan-ring"><span></span><span></span><span></span></div>
+              <div class="scan-text" id="scanText">Encoding parameters</div>
+              <div class="scan-bar"><i></i></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="results" class="section results" hidden>
+      <div class="section-head reveal">
+        <span class="kicker">03 / PREDICTION</span>
+        <h2>Your predicted <span class="grad">final exam score</span></h2>
+      </div>
+
+      <div class="results-grid">
+        <div class="glass card meter-card result-pop">
+          <div class="meter">
+            <svg viewBox="0 0 220 220" aria-hidden="true">
+              <defs>
+                <linearGradient id="meterGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#00f0ff" />
+                  <stop offset="1" stop-color="#b14bff" />
+                </linearGradient>
+              </defs>
+              <circle class="meter-track" cx="110" cy="110" r="88" />
+              <circle class="meter-fill" id="meterFill" cx="110" cy="110" r="88" />
+            </svg>
+            <div class="meter-center">
+              <div class="score" id="scoreValue">0.00</div>
+              <div class="score-label">PREDICTED SCORE</div>
+            </div>
+          </div>
+          <p class="meter-note">Meter drawn on a 0–100 scale.</p>
+          <button type="button" class="btn btn-ghost" id="resetBtn"><i data-lucide="rotate-ccw"></i> Reset Prediction</button>
+        </div>
+
+        <div class="glass card summary-card result-pop">
+          <h3><i data-lucide="clipboard-list"></i> Input Summary</h3>
+          <div class="summary-grid" id="summaryGrid"></div>
+        </div>
+
+        <div class="glass card insights-card result-pop">
+          <h3><i data-lucide="lightbulb"></i> Insights</h3>
+          <ul class="insights" id="insightsList"></ul>
+          <p class="fine">Observations come from simple rules applied to your inputs. They are general guidance, not model output.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics" class="section analytics">
+      <div class="section-head reveal">
+        <span class="kicker">04 / ANALYTICS</span>
+        <h2>Your inputs, <span class="grad">visualized</span></h2>
+        <p>Charts reflect the values currently set in the control center.</p>
+      </div>
+      <div class="charts-grid">
+        <div class="glass card chart-card reveal">
+          <h3>Parameter Radar</h3>
+          <span class="fine">Each value as % of its maximum</span>
+          <div class="chart-wrap"><canvas id="radarChart"></canvas></div>
+        </div>
+        <div class="glass card chart-card reveal">
+          <h3>Hours Breakdown</h3>
+          <span class="fine">Study, AI usage and sleep (hours)</span>
+          <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+        </div>
+        <div class="glass card chart-card reveal">
+          <h3>24-Hour Allocation</h3>
+          <span class="fine">Remaining time is everything else</span>
+          <div class="chart-wrap"><canvas id="doughnutChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="brand-text">PREDICT<b>X</b></span> <span class="brand-tag">AI</span>
+    <span class="fine">Predictions are estimates from a trained model and are not guarantees.</span>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
