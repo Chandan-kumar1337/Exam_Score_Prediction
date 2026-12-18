@@ -3,7 +3,7 @@
   'use strict';
 
   // ---------- Config ----------
-  const API_BASE = 'http://127.0.0.1:8000';
+  const API_BASE = 'https://exam-score-prediction-i3xv.onrender.com';
   const PREDICT_URL = `${API_BASE}/predict`;
   const REQUEST_TIMEOUT_MS = 20000;
   const RING_C = 2 * Math.PI * 88; // matches r=88 in the meter SVG
